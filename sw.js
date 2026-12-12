@@ -1,5 +1,5 @@
 /* Offline cache for Nak Wasabi Cust. VERSION changes by itself whenever build.mjs produces a different index.html or icon. */
-var VERSION = "nwc-9837a503";
+var VERSION = "nwc-dd112a21";
 var FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
