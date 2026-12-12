@@ -19,3 +19,10 @@ To change the tool, update both:
 3. Commit and push both repos (`sa-hub` and `nak-wasabi-cust`).
 
 `tools/make-icons.ps1` redraws the icons in `icons/`.
+
+## Google Drive sync
+
+The Drive button (top right) signs in with Google and keeps the leads log and edited messages in the file
+`Data Lead To Whatsapp` inside the Drive folder `SA Hub Data` (the same folder as the SA Hub files).
+Both apps use the same file, so a phone, the SA Hub and Nak Wasabi Cust all show the same numbers.
+`build.mjs` copies `drive.js` (from SA Hub) and `wa-config.js` (from `sa-hub/wa-chat/`) into this repo.
