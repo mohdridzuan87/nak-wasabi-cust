@@ -32,9 +32,9 @@ swap("</body>", '<script>if ("serviceWorker" in navigator) navigator.serviceWork
 
 fs.writeFileSync(path.join(here, "index.html"), html);
 
-const ver = "nwc-" + crypto.createHash("sha1").update(html).digest("hex").slice(0, 8);
+const ver = "nwc-" + (() => { const h = crypto.createHash("sha1").update(html); for (const f of ["icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png"]) h.update(fs.readFileSync(path.join(here, "icons", f))); return h.digest("hex"); })().slice(0, 8);
 fs.writeFileSync(path.join(here, "sw.js"),
-`/* Offline cache for Nak Wasabi Cust. VERSION changes by itself whenever build.mjs produces a different index.html. */
+`/* Offline cache for Nak Wasabi Cust. VERSION changes by itself whenever build.mjs produces a different index.html or icon. */
 var VERSION = "${ver}";
 var FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 
