@@ -2,7 +2,7 @@
 Add-Type -AssemblyName System.Drawing
 $root = Split-Path $PSScriptRoot -Parent
 $src = [System.Drawing.Image]::FromFile((Join-Path $root 'icons\source-codex.png'))
-function New-Icon([string]$name, [int]$size, [double]$scale, [bool]$fillBg) {
+function New-Icon([string]$name, [int]$size, [double]$scale, [bool]$fillBg, [bool]$round = $false) {
   $bmp = New-Object System.Drawing.Bitmap $size, $size
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = 'AntiAlias'; $g.InterpolationMode = 'HighQualityBicubic'; $g.PixelOffsetMode = 'HighQuality'
@@ -15,12 +15,19 @@ function New-Icon([string]$name, [int]$size, [double]$scale, [bool]$fillBg) {
   $crop = [int]($src.Width * 0.072)
   $srcRect = New-Object System.Drawing.Rectangle $crop, $crop, ($src.Width - 2*$crop), ($src.Height - 2*$crop)
   $dstRect = New-Object System.Drawing.Rectangle $o, $o, $d, $d
+  if ($round) {
+    $r = [single]($d * 0.225) * 2
+    $gp = New-Object System.Drawing.Drawing2D.GraphicsPath
+    $gp.AddArc($o, $o, $r, $r, 180, 90); $gp.AddArc($o + $d - $r, $o, $r, $r, 270, 90)
+    $gp.AddArc($o + $d - $r, $o + $d - $r, $r, $r, 0, 90); $gp.AddArc($o, $o + $d - $r, $r, $r, 90, 90); $gp.CloseFigure()
+    $g.SetClip($gp)
+  }
   $g.DrawImage($src, $dstRect, $srcRect, [System.Drawing.GraphicsUnit]::Pixel)
   $g.Dispose()
   $bmp.Save((Join-Path $root "icons\$name"), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
 }
-New-Icon 'icon-192.png' 192 1.0 $false
-New-Icon 'icon-512.png' 512 1.0 $false
+New-Icon 'icon-192.png' 192 1.0 $false $true
+New-Icon 'icon-512.png' 512 1.0 $false $true
 New-Icon 'maskable-512.png' 512 0.8 $true
 New-Icon 'apple-touch-icon.png' 180 1.0 $true
 $src.Dispose()
